@@ -304,13 +304,13 @@ namespace maFichePersonnageJDR.Formulaires
             this.lblMonnaie = new System.Windows.Forms.Label();
             this.pnlPoids = new System.Windows.Forms.Panel();
             this.pnlCarres = new System.Windows.Forms.Panel();
-            this.lblValeurPoidsSurcharge = new System.Windows.Forms.Label();
-            this.lblValeurPoidsMaximal = new System.Windows.Forms.Label();
-            this.lblValeurPoidsPorte = new System.Windows.Forms.Label();
             this.lblPoidsSurcharge = new System.Windows.Forms.Label();
             this.lblPoidsMaximal = new System.Windows.Forms.Label();
             this.lblPoidsPorte = new System.Windows.Forms.Label();
             this.lblPoids = new System.Windows.Forms.Label();
+            this.nudPoidsPorte = new System.Windows.Forms.NumericUpDown();
+            this.nudPoidsMaximal = new System.Windows.Forms.NumericUpDown();
+            this.nudPoidsSurchage = new System.Windows.Forms.NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)(this.nudNiveau)).BeginInit();
             this.tabCtrlGeneral.SuspendLayout();
             this.tabPgeInfosGenerales.SuspendLayout();
@@ -419,6 +419,9 @@ namespace maFichePersonnageJDR.Formulaires
             ((System.ComponentModel.ISupportInitialize)(this.nudPieceOr)).BeginInit();
             this.pnlPoids.SuspendLayout();
             this.pnlCarres.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPoidsPorte)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPoidsMaximal)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPoidsSurchage)).BeginInit();
             this.SuspendLayout();
             // 
             // lblPrenom
@@ -3645,9 +3648,9 @@ namespace maFichePersonnageJDR.Formulaires
             this.pnlCarres.AutoScroll = true;
             this.pnlCarres.BackColor = System.Drawing.Color.Transparent;
             this.pnlCarres.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlCarres.Controls.Add(this.lblValeurPoidsSurcharge);
-            this.pnlCarres.Controls.Add(this.lblValeurPoidsMaximal);
-            this.pnlCarres.Controls.Add(this.lblValeurPoidsPorte);
+            this.pnlCarres.Controls.Add(this.nudPoidsSurchage);
+            this.pnlCarres.Controls.Add(this.nudPoidsMaximal);
+            this.pnlCarres.Controls.Add(this.nudPoidsPorte);
             this.pnlCarres.Controls.Add(this.lblPoidsSurcharge);
             this.pnlCarres.Controls.Add(this.lblPoidsMaximal);
             this.pnlCarres.Controls.Add(this.lblPoidsPorte);
@@ -3655,36 +3658,6 @@ namespace maFichePersonnageJDR.Formulaires
             this.pnlCarres.Name = "pnlCarres";
             this.pnlCarres.Size = new System.Drawing.Size(412, 121);
             this.pnlCarres.TabIndex = 55;
-            // 
-            // lblValeurPoidsSurcharge
-            // 
-            this.lblValeurPoidsSurcharge.AutoSize = true;
-            this.lblValeurPoidsSurcharge.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblValeurPoidsSurcharge.Location = new System.Drawing.Point(265, 47);
-            this.lblValeurPoidsSurcharge.Name = "lblValeurPoidsSurcharge";
-            this.lblValeurPoidsSurcharge.Size = new System.Drawing.Size(27, 20);
-            this.lblValeurPoidsSurcharge.TabIndex = 62;
-            this.lblValeurPoidsSurcharge.Text = "38";
-            // 
-            // lblValeurPoidsMaximal
-            // 
-            this.lblValeurPoidsMaximal.AutoSize = true;
-            this.lblValeurPoidsMaximal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblValeurPoidsMaximal.Location = new System.Drawing.Point(142, 47);
-            this.lblValeurPoidsMaximal.Name = "lblValeurPoidsMaximal";
-            this.lblValeurPoidsMaximal.Size = new System.Drawing.Size(27, 20);
-            this.lblValeurPoidsMaximal.TabIndex = 61;
-            this.lblValeurPoidsMaximal.Text = "32";
-            // 
-            // lblValeurPoidsPorte
-            // 
-            this.lblValeurPoidsPorte.AutoSize = true;
-            this.lblValeurPoidsPorte.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblValeurPoidsPorte.Location = new System.Drawing.Point(39, 47);
-            this.lblValeurPoidsPorte.Name = "lblValeurPoidsPorte";
-            this.lblValeurPoidsPorte.Size = new System.Drawing.Size(18, 20);
-            this.lblValeurPoidsPorte.TabIndex = 60;
-            this.lblValeurPoidsPorte.Text = "0";
             // 
             // lblPoidsSurcharge
             // 
@@ -3725,6 +3698,42 @@ namespace maFichePersonnageJDR.Formulaires
             this.lblPoids.Size = new System.Drawing.Size(48, 20);
             this.lblPoids.TabIndex = 54;
             this.lblPoids.Text = "Poids";
+            // 
+            // nudPoidsPorte
+            // 
+            this.nudPoidsPorte.Location = new System.Drawing.Point(65, 50);
+            this.nudPoidsPorte.Maximum = new decimal(new int[] {
+            999,
+            0,
+            0,
+            0});
+            this.nudPoidsPorte.Name = "nudPoidsPorte";
+            this.nudPoidsPorte.Size = new System.Drawing.Size(45, 20);
+            this.nudPoidsPorte.TabIndex = 60;
+            // 
+            // nudPoidsMaximal
+            // 
+            this.nudPoidsMaximal.Location = new System.Drawing.Point(178, 50);
+            this.nudPoidsMaximal.Maximum = new decimal(new int[] {
+            999,
+            0,
+            0,
+            0});
+            this.nudPoidsMaximal.Name = "nudPoidsMaximal";
+            this.nudPoidsMaximal.Size = new System.Drawing.Size(45, 20);
+            this.nudPoidsMaximal.TabIndex = 63;
+            // 
+            // nudPoidsSurchage
+            // 
+            this.nudPoidsSurchage.Location = new System.Drawing.Point(284, 50);
+            this.nudPoidsSurchage.Maximum = new decimal(new int[] {
+            999,
+            0,
+            0,
+            0});
+            this.nudPoidsSurchage.Name = "nudPoidsSurchage";
+            this.nudPoidsSurchage.Size = new System.Drawing.Size(45, 20);
+            this.nudPoidsSurchage.TabIndex = 64;
             // 
             // FormulaireInfosGenerales
             // 
@@ -3870,6 +3879,9 @@ namespace maFichePersonnageJDR.Formulaires
             this.pnlPoids.PerformLayout();
             this.pnlCarres.ResumeLayout(false);
             this.pnlCarres.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPoidsPorte)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPoidsMaximal)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPoidsSurchage)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -4151,11 +4163,11 @@ namespace maFichePersonnageJDR.Formulaires
         private System.Windows.Forms.NumericUpDown nudPieceCuivre;
         private System.Windows.Forms.NumericUpDown nudPieceArgent;
         private System.Windows.Forms.NumericUpDown nudPieceOr;
-        private System.Windows.Forms.Label lblValeurPoidsSurcharge;
-        private System.Windows.Forms.Label lblValeurPoidsMaximal;
-        private System.Windows.Forms.Label lblValeurPoidsPorte;
         private System.Windows.Forms.Label lblPoidsSurcharge;
         private System.Windows.Forms.Label lblPoidsMaximal;
         private System.Windows.Forms.Label lblPoidsPorte;
+        private System.Windows.Forms.NumericUpDown nudPoidsSurchage;
+        private System.Windows.Forms.NumericUpDown nudPoidsMaximal;
+        private System.Windows.Forms.NumericUpDown nudPoidsPorte;
     }
 }

@@ -1920,9 +1920,9 @@ namespace maFichePersonnageJDR.Formulaires
             doc.Add(CreateSectionTitle("POIDS"));
             doc.Add(CreateSimple3ColTable(
                 "Transporté", "Total", "Surcharge",
-                lblValeurPoidsPorte.Text,
-                lblValeurPoidsMaximal.Text,
-                lblValeurPoidsSurcharge.Text));
+                nudPoidsPorte.Value.ToString(),
+                nudPoidsMaximal.Value.ToString(),
+                nudPoidsSurchage.Value.ToString()));
 
             /* ============================
              * TEXTE LIBRE
@@ -2473,15 +2473,18 @@ namespace maFichePersonnageJDR.Formulaires
                     <table>
                         <thead>
                             <tr>
-                                <th>Devise</th><th>Or</th><th>Argent</th><th>Cuivre</th>
+                                <th style='text-align:center;'>Devise</th>
+                                <th style='text-align:center;'>Or</th>
+                                <th style='text-align:center;'>Argent</th>
+                                <th style='text-align:center;'>Cuivre</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Besants</td>
-                                <td>" + nudPieceOr.Value + @"</td>
-                                <td>" + nudPieceArgent.Value + @"</td>
-                                <td>" + nudPieceCuivre.Value + @"</td>
+                                <td style='text-align:center;'>Besants</td>
+                                <td style='text-align:center;'>" + nudPieceOr.Value + @"</td>
+                                <td style='text-align:center;'>" + nudPieceArgent.Value + @"</td>
+                                <td style='text-align:center;'>" + nudPieceCuivre.Value + @"</td>
                             </tr>
                         </tbody>
                     </table>");
@@ -2491,37 +2494,84 @@ namespace maFichePersonnageJDR.Formulaires
                     <table>
                         <thead>
                             <tr>
-                                <th>Poids transporté</th>
-                                <th>Poids maximal</th>
-                                <th>Surcharge</th>
+                                <th style='text-align:center;'>Poids transporté</th>
+                                <th style='text-align:center;'>Poids maximal</th>
+                                <th style='text-align:center;'>Surcharge</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>" + lblPoidsPorte.Text + @"</td>
-                                <td>" + lblPoidsMaximal.Text + @"</td>
-                                <td>" + lblPoidsSurcharge.Text + @"</td>
+                                <td style='text-align:center;'>" + nudPoidsPorte.Value.ToString() + @"</td>
+                                <td style='text-align:center;'>" + nudPoidsMaximal.Value.ToString() + @"</td>
+                                <td style='text-align:center;'>" + nudPoidsSurchage.Value.ToString() + @"</td>
                             </tr>
                         </tbody>
                     </table>");
 
-            // ===== ZONES DE TOUCHER =====
+            // =============================
+            // ZONES DE TOUCHER
+            // =============================
             sb.AppendLine("<h3>Zones de toucher</h3>");
             sb.AppendLine(@"
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Nom</th>
-                                        <th>Zone</th>
-                                        <th>Base</th>
-                                        <th>Armure</th>
-                                        <th>Total</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <!-- à remplir -->
-                                </tbody>
-                            </table>");
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style='text-align:center;'>Nom</th>
+                                    <th style='text-align:center;'>Zone</th>
+                                    <th style='text-align:center;'>Base</th>
+                                    <th style='text-align:center;'>Armure</th>
+                                    <th style='text-align:center;'>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style='text-align:center;'>Tête</td>
+                                    <td style='text-align:center;'>
+                                        <p>Très sensible (1.5)<br>Petite</p>
+                                    </td>
+                                    <td style='text-align:center;'>55%</td>
+                                    <td style='text-align:center;'>15</td>
+                                    <td style='text-align:center;'>40%</td>
+                                </tr>
+                                <tr>
+                                    <td style='text-align:center;'>Buste</td>
+                                    <td style='text-align:center;'>
+                                        <p>Normal (1.0)<br>Moyenne</p>
+                                    </td>
+                                    <td style='text-align:center;'>83%</td>
+                                    <td style='text-align:center;'>?</td>
+                                    <td style='text-align:center;'>83%</td>
+                                </tr>
+                                <tr>
+                                    <td style='text-align:center;'>Gants</td>
+                                    <td style='text-align:center;'>
+                                        <p>Sensible (1.3)<br>Petite</p>
+                                    </td>
+                                    <td style='text-align:center;'>64%</td>
+                                    <td style='text-align:center;'>?</td>
+                                    <td style='text-align:center;'>64%</td>
+                                </tr>
+                                <tr>
+                                    <td style='text-align:center;'>Jambes</td>
+                                    <td style='text-align:center;'>
+                                        <p>Peu sensible (1.1)<br>Moyenne</p>
+                                    </td>
+                                    <td style='text-align:center;'>75%</td>
+                                    <td style='text-align:center;'>?</td>
+                                    <td style='text-align:center;'>75%</td>
+                                </tr>
+                                <tr>
+                                    <td style='text-align:center;'>Pieds</td>
+                                    <td style='text-align:center;'>
+                                        <p>Sensible (1.3)<br>Petite</p>
+                                    </td>
+                                    <td style='text-align:center;'>64%</td>
+                                    <td style='text-align:center;'>?</td>
+                                    <td style='text-align:center;'>64%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        ");
 
             // ===== ONGLETs =====
             sb.AppendLine(@"
@@ -2682,9 +2732,9 @@ namespace maFichePersonnageJDR.Formulaires
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td>Dextérité</td><td>" + numUpDwnDexterite.Value + @"</td></tr>
-                    <tr><td>Initiative</td><td>" + numUpDwnInitiative.Value + @"</td></tr>
-                    <tr><td>Déplacement</td><td>" + numUpDwnDeplacement.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Dextérité</td><td style='text-align:center;'>" + numUpDwnDexterite.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Initiative</td><td style='text-align:center;'>" + numUpDwnInitiative.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Déplacement</td><td style='text-align:center;'>" + numUpDwnDeplacement.Value + @"</td></tr>
                 </tbody>
             </table>
             ");
@@ -2696,20 +2746,20 @@ namespace maFichePersonnageJDR.Formulaires
             sb.AppendLine(@"
             <table>
                 <thead>
-                    <tr><th>Nom</th><th>Score</th></tr>
+                    <tr><th style='text-align:center;'>Nom</th style='text-align:center;'><th>Score</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Agilité</td><td>" + numUpDwnAgilite.Value + @"</td></tr>
-                    <tr><td>Course</td><td>" + numUpDwnCourse.Value + @"</td></tr>
-                    <tr><td>Discrétion</td><td>" + numUpDwnDiscretion.Value + @"</td></tr>
-                    <tr><td>Équilibre</td><td>" + numUpDwnEquilibre.Value + @"</td></tr>
-                    <tr><td>Escalade</td><td>" + numUpDwnEscalade.Value + @"</td></tr>
-                    <tr><td>Force</td><td>" + numUpDwnForce.Value + @"</td></tr>
-                    <tr><td>Fouilles</td><td>" + numUpDwnFouilles.Value + @"</td></tr>
-                    <tr><td>Lancer</td><td>" + numUpDwnLancer.Value + @"</td></tr>
-                    <tr><td>Lutte</td><td>" + numUpDwnLutte.Value + @"</td></tr>
-                    <tr><td>Natation</td><td>" + numUpDwnNatation.Value + @"</td></tr>
-                    <tr><td>Vigueur</td><td>" + numUpDwnVigueur.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Agilité</td><td style='text-align:center;'>" + numUpDwnAgilite.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Course</td><td style='text-align:center;'>" + numUpDwnCourse.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Discrétion</td><td style='text-align:center;'>" + numUpDwnDiscretion.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Équilibre</td><td style='text-align:center;'>" + numUpDwnEquilibre.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Escalade</td><td style='text-align:center;'>" + numUpDwnEscalade.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Force</td><td style='text-align:center;'>" + numUpDwnForce.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Fouilles</td><td style='text-align:center;'>" + numUpDwnFouilles.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Lancer</td><td style='text-align:center;'>" + numUpDwnLancer.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Lutte</td><td style='text-align:center;'>" + numUpDwnLutte.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Natation</td><td style='text-align:center;'>" + numUpDwnNatation.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Vigueur</td><td style='text-align:center;'>" + numUpDwnVigueur.Value + @"</td></tr>
                 </tbody>
             </table>
             ");
@@ -2721,16 +2771,16 @@ namespace maFichePersonnageJDR.Formulaires
             sb.AppendLine(@"
             <table>
                 <thead>
-                    <tr><th>Nom</th><th>Score</th></tr>
+                    <tr><th style='text-align:center;'>Nom</th><th style='text-align:center;'>Score</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Concentration</td><td>" + numUpDwnConcentration.Value + @"</td></tr>
-                    <tr><td>Essence</td><td>" + numUpDwnEssence.Value + @"</td></tr>
-                    <tr><td>Logique</td><td>" + numUpDwnLogique.Value + @"</td></tr>
-                    <tr><td>Mémoire</td><td>" + numUpDwnMemoire.Value + @"</td></tr>
-                    <tr><td>Orientation</td><td>" + numUpDwnOrientation.Value + @"</td></tr>
-                    <tr><td>Perception</td><td>" + numUpDwnPerception.Value + @"</td></tr>
-                    <tr><td>Volonté</td><td>" + numUpDwnVolonte.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Concentration</td><td style='text-align:center;'>" + numUpDwnConcentration.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Essence</td><td style='text-align:center;'>" + numUpDwnEssence.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Logique</td><td style='text-align:center;'>" + numUpDwnLogique.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Mémoire</td><td style='text-align:center;'>" + numUpDwnMemoire.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Orientation</td><td style='text-align:center;'>" + numUpDwnOrientation.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Perception</td><td style='text-align:center;'>" + numUpDwnPerception.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Volonté</td><td style='text-align:center;'>" + numUpDwnVolonte.Value + @"</td></tr>
                 </tbody>
             </table>
             ");
@@ -2742,17 +2792,17 @@ namespace maFichePersonnageJDR.Formulaires
             sb.AppendLine(@"
             <table>
                 <thead>
-                    <tr><th>Nom</th><th>Score</th></tr>
+                    <tr><th style='text-align:center;'>Nom</th><th style='text-align:center;'>Score</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Apaisement</td><td>" + numUpDwnApaisement.Value + @"</td></tr>
-                    <tr><td>Charme</td><td>" + numUpDwnCharme.Value + @"</td></tr>
-                    <tr><td>Comédie</td><td>" + numUpDwnComedie.Value + @"</td></tr>
-                    <tr><td>Commandement</td><td>" + numUpDwnCommandement.Value + @"</td></tr>
-                    <tr><td>Intimidation</td><td>" + numUpDwnIntimidation.Value + @"</td></tr>
-                    <tr><td>Perspicacité</td><td>" + numUpDwnPerspicacite.Value + @"</td></tr>
-                    <tr><td>Provocation</td><td>" + numUpDwnProvocation.Value + @"</td></tr>
-                    <tr><td>Tromperie</td><td>" + numUpDwnTromperie.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Apaisement</td><td style='text-align:center;'>" + numUpDwnApaisement.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Charme</td><td style='text-align:center;'>" + numUpDwnCharme.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Comédie</td><td style='text-align:center;'>" + numUpDwnComedie.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Commandement</td><td style='text-align:center;'>" + numUpDwnCommandement.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Intimidation</td><td style='text-align:center;'>" + numUpDwnIntimidation.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Perspicacité</td><td style='text-align:center;'>" + numUpDwnPerspicacite.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Provocation</td><td style='text-align:center;'>" + numUpDwnProvocation.Value + @"</td></tr>
+                    <tr><td style='text-align:center;'>Tromperie</td><td style='text-align:center;'>" + numUpDwnTromperie.Value + @"</td></tr>
                 </tbody>
             </table>
             ");
@@ -2765,8 +2815,8 @@ namespace maFichePersonnageJDR.Formulaires
             <table>
                 <thead>
                     <tr>
-                        <th>Nom</th>
-                        <th>Score</th>
+                        <th style='text-align:center;'>Nom</th>
+                        <th style='text-align:center;'>Score</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -2796,8 +2846,8 @@ namespace maFichePersonnageJDR.Formulaires
                     string score = nud.Value.ToString();
 
                     sb.AppendLine("<tr>");
-                    sb.AppendFormat("<td>{0}</td>", nom);
-                    sb.AppendFormat("<td>{0}</td>", score);
+                    sb.AppendFormat("<td style='text-align:center;'>{0}</td>", nom);
+                    sb.AppendFormat("<td style='text-align:center;'>{0}</td>", score);
                     sb.AppendLine("</tr>");
                 }
             }
@@ -2882,16 +2932,20 @@ namespace maFichePersonnageJDR.Formulaires
                                     <tbody>
                     ");
                     sb.AppendFormat("<tr><th colspan='2'>{0}</th></tr>", data["Nom"]);
-                    sb.AppendFormat("<tr><td><strong>Domaine :</strong></td><td>{0}</td></tr>", data["Domaine"]);
-                    sb.AppendFormat("<tr><td><strong>Type :</strong></td><td>{0}</td></tr>", data["Type"]);
-                    sb.AppendFormat("<tr><td><strong>Portée :</strong></td><td>{0}</td></tr>", data["Portee"]);
-                    sb.AppendFormat("<tr><td><strong>Durée :</strong></td><td>{0}</td></tr>", data["Duree"]);
-                    sb.AppendFormat("<tr><td><strong>Limites :</strong></td><td>{0}</td></tr>", data["Limites"]);
-                    sb.AppendFormat("<tr><td><strong>Sauvegarde :</strong></td><td>{0}</td></tr>", data["Sauvegarde"]);
-                    sb.AppendFormat("<tr><td><strong>Incantations :</strong></td><td>{0}</td></tr>", data["Incantations"]);
-                    sb.AppendFormat("<tr><td><strong>Composantes :</strong></td><td>{0}</td></tr>", data["Composantes"]);
-                    sb.AppendFormat("<tr><td><strong>Ingrédients :</strong></td><td>{0}</td></tr>", data["Ingredients"]);
-                    sb.AppendFormat("<tr><td><strong>Intentions :</strong></td><td>{0}</td></tr>", data["Intentions"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Domaine :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Domaine"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Type :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Type"]);
+                    sb.AppendFormat(
+                      "<tr><td style='text-align:center;'><strong>Portée :</strong></td><td style='text-align:center;'>{0}</td></tr>",
+                      data["Portee"]?.ToString() ?? "-"
+                    );
+
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Durée :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Duree"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Limites :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Limites"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Sauvegarde :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Sauvegarde"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Incantations :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Incantations"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Composantes :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Composantes"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Ingrédients :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Ingredients"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Intentions :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Intentions"]);
                     sb.AppendFormat(@"
                                 <tr>
                                     <td colspan='2'><strong>Effet(s) :</strong><br>{0}</td>
@@ -2909,12 +2963,15 @@ namespace maFichePersonnageJDR.Formulaires
                                     <tbody>
                                 ");
                     sb.AppendFormat("<tr><th colspan='2'>{0}</th></tr>", data["Nom"]);
-                    sb.AppendFormat("<tr><td><strong>Domaine :</strong></td><td>{0}</td></tr>", data["Domaine"]);
-                    sb.AppendFormat("<tr><td><strong>Type :</strong></td><td>{0}</td></tr>", data["Type"]);
-                    sb.AppendFormat("<tr><td><strong>Portée :</strong></td><td>{0}</td></tr>", data["Portee"]);
-                    sb.AppendFormat("<tr><td><strong>Durée :</strong></td><td>{0}</td></tr>", data["Duree"]);
-                    sb.AppendFormat("<tr><td><strong>Limites :</strong></td><td>{0}</td></tr>", data["Limites"]);
-                    sb.AppendFormat("<tr><td><strong>Sauvegarde :</strong></td><td>{0}</td></tr>", data["Sauvegarde"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Domaine :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Domaine"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Type :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Type"]);
+                    sb.AppendFormat(
+                      "<tr><td style='text-align:center;'><strong>Portée :</strong></td><td style='text-align:center;'>{0}</td></tr>",
+                      data["Portee"]?.ToString() ?? "-"
+                    );
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Durée :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Duree"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Limites :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Limites"]);
+                    sb.AppendFormat("<tr><td style='text-align:center;'><strong>Sauvegarde :</strong></td><td style='text-align:center;'>{0}</td></tr>", data["Sauvegarde"]);
                     sb.AppendFormat(@"
                                     <tr>
                                         <td colspan='2'><strong>Effet(s) :</strong><br>{0}</td>
@@ -2950,14 +3007,14 @@ namespace maFichePersonnageJDR.Formulaires
                                 <table border='1' width='100%' cellpadding='6'>
                 <tbody>");
                 sb.AppendFormat("<tr><th colspan='2'>{0}</th></tr>", arme["Nom"]);
-                sb.AppendFormat("<tr><td><strong>Type :</strong></td><td>{0}</td></tr>", arme["Type"]);
-                sb.AppendFormat("<tr><td><strong>Prérequis :</strong></td><td>{0}</td></tr>", arme["Prerequis"]);
-                sb.AppendFormat("<tr><td><strong>Mains :</strong></td><td>{0}</td></tr>", arme["Mains"]);
-                sb.AppendFormat("<tr><td><strong>Portée :</strong></td><td>{0}</td></tr>", arme["Portee"]);
-                sb.AppendFormat("<tr><td><strong>Poids :</strong></td><td>{0}</td></tr>", arme["Poids"]);
-                sb.AppendFormat("<tr><td><strong>Dégâts :</strong></td><td>{0}</td></tr>", arme["Degats"]);
-                sb.AppendFormat("<tr><td><strong>Jet :</strong></td><td>{0}</td></tr>", arme["Jet"]);
-                sb.AppendFormat("<tr><td><strong>Valeur :</strong></td><td>{0}</td></tr>", arme["Valeur"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Type :</strong></td><td style='text-align:center;'>{0}</td></tr>", arme["Type"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Prérequis :</strong></td><td style='text-align:center;'>{0}</td></tr>", arme["Prerequis"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Mains :</strong></td><td style='text-align:center;'>{0}</td></tr>", arme["Mains"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Portée :</strong></td><td style='text-align:center;'>{0}</td></tr>", arme["Portee"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Poids :</strong></td><td style='text-align:center;'>{0}</td></tr>", arme["Poids"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Dégâts :</strong></td><td style='text-align:center;'>{0}</td></tr>", arme["Degats"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Jet :</strong></td><td style='text-align:center;'>{0}</td></tr>", arme["Jet"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Valeur :</strong></td><td style='text-align:center;'>{0}</td></tr>", arme["Valeur"]);
                 sb.AppendFormat("<tr><td colspan='2'><strong>Effet(s) :</strong> {0}</td></tr>", arme["Effet"]);
                 sb.AppendFormat("<tr><td colspan='2'><strong>Quantité :</strong> {0}</td></tr>", quantite);
                 sb.AppendLine("</tbody></table>");
@@ -2983,29 +3040,29 @@ namespace maFichePersonnageJDR.Formulaires
                                 <table border='1' width='100%' cellpadding='6'>
                 <tbody>");
                 sb.AppendFormat("<tr><th colspan='2'>{0}</th></tr>", armure["Nom"]);
-                sb.AppendFormat("<tr><td><strong>Taille :</strong></td><td>{0}</td></tr>", armure["Taille"]);
-                sb.AppendFormat("<tr><td><strong>Type :</strong></td><td>{0}</td></tr>", armure["Type"]);
-                sb.AppendFormat("<tr><td><strong>Prérequis :</strong></td><td>{0}</td></tr>", armure["Prerequis"]);
-                sb.AppendFormat("<tr><td><strong>Défense :</strong></td><td>{0}</td></tr>", armure["Defense"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Taille :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Taille"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Type :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Type"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Prérequis :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Prerequis"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Défense :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Defense"]);
 
                 sb.AppendLine("<tr><th colspan='2'>Résistances</th></tr>");
-                sb.AppendFormat("<tr><td>Tranchant :</td><td>{0}</td></tr>", armure["Tranchant"]);
-                sb.AppendFormat("<tr><td>Contondant :</td><td>{0}</td></tr>", armure["Contondant"]);
-                sb.AppendFormat("<tr><td>Perforant :</td><td>{0}</td></tr>", armure["Perforant"]);
-                sb.AppendFormat("<tr><td>Ignée :</td><td>{0}</td></tr>", armure["Ignee"]);
-                sb.AppendFormat("<tr><td>Aquatique :</td><td>{0}</td></tr>", armure["Aquatique"]);
-                sb.AppendFormat("<tr><td>Céleste :</td><td>{0}</td></tr>", armure["Celeste"]);
-                sb.AppendFormat("<tr><td>Terrestre :</td><td>{0}</td></tr>", armure["Terrestre"]);
-                sb.AppendFormat("<tr><td>Choc :</td><td>{0}</td></tr>", armure["Choc"]);
-                sb.AppendFormat("<tr><td>Acide :</td><td>{0}</td></tr>", armure["Acide"]);
-                sb.AppendFormat("<tr><td>Pression :</td><td>{0}</td></tr>", armure["Pression"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Tranchant :</td><td style='text-align:center;'>{0}</td></tr>", armure["Tranchant"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Contondant :</td><td style='text-align:center;'>{0}</td></tr>", armure["Contondant"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Perforant :</td><td style='text-align:center;'>{0}</td></tr>", armure["Perforant"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Ignée :</td><td style='text-align:center;'>{0}</td></tr>", armure["Ignee"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Aquatique :</td><td style='text-align:center;'>{0}</td></tr>", armure["Aquatique"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Céleste :</td><td style='text-align:center;'>{0}</td></tr>", armure["Celeste"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Terrestre :</td><td style='text-align:center;'>{0}</td></tr>", armure["Terrestre"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Choc :</td><td style='text-align:center;'>{0}</td></tr>", armure["Choc"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Acide :</td><td style='text-align:center;'>{0}</td></tr>", armure["Acide"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'>Pression :</td><td style='text-align:center;'>{0}</td></tr>", armure["Pression"]);
 
                 sb.AppendLine("<tr><th colspan='2'>Caractéristiques</th></tr>");
-                sb.AppendFormat("<tr><td><strong>Poids :</strong></td><td>{0}</td></tr>", armure["Poids"]);
-                sb.AppendFormat("<tr><td><strong>Valeur :</strong></td><td>{0}</td></tr>", armure["Valeur"]);
-                sb.AppendFormat("<tr><td><strong>Froid :</strong></td><td>{0}</td></tr>", armure["Froid"]);
-                sb.AppendFormat("<tr><td><strong>Chaleur :</strong></td><td>{0}</td></tr>", armure["Chaleur"]);
-                sb.AppendFormat("<tr><td><strong>Composition :</strong></td><td>{0}</td></tr>", armure["Composition"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Poids :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Poids"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Valeur :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Valeur"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Froid :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Froid"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Chaleur :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Chaleur"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Composition :</strong></td><td style='text-align:center;'>{0}</td></tr>", armure["Composition"]);
 
                 sb.AppendFormat("<tr><td colspan='2'><strong>Effet(s) :</strong> {0}</td></tr>", armure["Effets"]);
                 sb.AppendFormat("<tr><td colspan='2'><strong>Quantité :</strong> {0}</td></tr>", quantite);
@@ -3032,12 +3089,12 @@ namespace maFichePersonnageJDR.Formulaires
                                 <table border='1' width='100%' cellpadding='6'>
                  <tbody>");
                 sb.AppendFormat("<tr><th colspan='2'>{0}</th></tr>", objet["Nom"]);
-                sb.AppendFormat("<tr><td><strong>Type :</strong></td><td>{0}</td></tr>", objet["Type"]);
-                sb.AppendFormat("<tr><td><strong>Consommable :</strong></td><td>{0}</td></tr>", objet["Consommable"]);
-                sb.AppendFormat("<tr><td><strong>Poids :</strong></td><td>{0}</td></tr>", objet["Poids"]);
-                sb.AppendFormat("<tr><td><strong>Valeur :</strong></td><td>{0}</td></tr>", objet["Valeur"]);
-                sb.AppendFormat("<tr><td colspan='2'><strong>Effet(s) :</strong> {0}</td></tr>", objet["Effet"]);
-                sb.AppendFormat("<tr><td colspan='2'><strong>Quantité :</strong> {0}</td></tr>", quantite);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Type :</strong></td><td style='text-align:center;'>{0}</td></tr>", objet["Type"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Consommable :</strong></td><td style='text-align:center;'>{0}</td></tr>", objet["Consommable"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Poids :</strong></td><td style='text-align:center;'>{0}</td></tr>", objet["Poids"]);
+                sb.AppendFormat("<tr><td style='text-align:center;'><strong>Valeur :</strong></td><td style='text-align:center;'>{0}</td></tr>", objet["Valeur"]);
+                sb.AppendFormat("<tr><td style='text-align:center;' colspan='2'><strong>Effet(s) :</strong> {0}</td></tr>", objet["Effet"]);
+                sb.AppendFormat("<tr><td style='text-align:center;' colspan='2'><strong>Quantité :</strong> {0}</td></tr>", quantite);
                 sb.AppendLine("</tbody></table>");
             }
 

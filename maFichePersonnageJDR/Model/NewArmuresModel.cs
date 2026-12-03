@@ -6,7 +6,7 @@ using System.Data.SQLite;
 namespace maFichePersonnageJDR.Model
 {
     class NewArmuresModel
-    {  
+    {
         public List<string> GetArmureNamesByType(string type)
         {
             List<string> namesArmure = new List<string>();
@@ -715,9 +715,9 @@ namespace maFichePersonnageJDR.Model
 
                 using (SQLiteDataReader reader = command.ExecuteReader())
                 {
-                    while (reader.Read())
+                    if (reader.Read())
                     {
-                        armureComposition = reader.GetString(0);
+                        return reader.IsDBNull(0) ? string.Empty : reader.GetString(0);
                     }
                 }
 
